@@ -1,0 +1,1647 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b2d9b318-47dd-4e21-a6c2-f1314116f7b6",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "user_roles"
+      ],
+      "writes": [
+        "s|enum|public.user_roles",
+        "n|enum|public.user_roles",
+        "e|enum|public.user_roles",
+        "n|type|public.user_roles"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "actors"
+      ],
+      "writes": [
+        "s|tbl|public.actors",
+        "n|tbl|public.actors",
+        "e|tbl|public.actors",
+        "n|rel|public.actors",
+        "n|type|public.actors",
+        "n|rel|public.actors_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "directors"
+      ],
+      "writes": [
+        "s|tbl|public.directors",
+        "n|tbl|public.directors",
+        "e|tbl|public.directors",
+        "n|rel|public.directors",
+        "n|type|public.directors",
+        "n|rel|public.directors_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "genres"
+      ],
+      "writes": [
+        "s|tbl|public.genres",
+        "n|tbl|public.genres",
+        "e|tbl|public.genres",
+        "n|rel|public.genres",
+        "n|type|public.genres",
+        "n|rel|public.genres_pkey",
+        "n|rel|public.genres_name_key",
+        "n|rel|public.genres_slug_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_actors"
+      ],
+      "writes": [
+        "s|tbl|public.movie_actors",
+        "n|tbl|public.movie_actors",
+        "e|tbl|public.movie_actors",
+        "n|rel|public.movie_actors",
+        "n|type|public.movie_actors",
+        "n|rel|public.movie_actors_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_genres"
+      ],
+      "writes": [
+        "s|tbl|public.movie_genres",
+        "n|tbl|public.movie_genres",
+        "e|tbl|public.movie_genres",
+        "n|rel|public.movie_genres",
+        "n|type|public.movie_genres",
+        "n|rel|public.movie_genres_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "movies"
+      ],
+      "writes": [
+        "s|tbl|public.movies",
+        "n|tbl|public.movies",
+        "e|tbl|public.movies",
+        "n|rel|public.movies",
+        "n|type|public.movies",
+        "n|rel|public.movies_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|tbl|public.reviews",
+        "n|tbl|public.reviews",
+        "e|tbl|public.reviews",
+        "n|rel|public.reviews",
+        "n|type|public.reviews",
+        "n|rel|public.reviews_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_phone_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.user_roles"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlist_movies"
+      ],
+      "writes": [
+        "s|tbl|public.watchlist_movies",
+        "n|tbl|public.watchlist_movies",
+        "e|tbl|public.watchlist_movies",
+        "n|rel|public.watchlist_movies",
+        "n|type|public.watchlist_movies",
+        "n|rel|public.watchlist_movies_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlists"
+      ],
+      "writes": [
+        "s|tbl|public.watchlists",
+        "n|tbl|public.watchlists",
+        "e|tbl|public.watchlists",
+        "n|rel|public.watchlists",
+        "n|type|public.watchlists",
+        "n|rel|public.watchlists_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "movie_genres",
+        "movie_genres_genre_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.movie_genres_genre_id_idx",
+        "n|idx|public.movie_genres_genre_id_idx",
+        "e|idx|public.movie_genres_genre_id_idx",
+        "n|rel|public.movie_genres_genre_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.movie_genres",
+        "n|sch|public",
+        "n|col|public.movie_genres.genre_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "movies",
+        "movies_director_id_title_release_year_idx"
+      ],
+      "writes": [
+        "s|idx|public.movies_director_id_title_release_year_idx",
+        "n|idx|public.movies_director_id_title_release_year_idx",
+        "e|idx|public.movies_director_id_title_release_year_idx",
+        "n|rel|public.movies_director_id_title_release_year_idx"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movies.director_id",
+        "n|col|public.movies.title",
+        "n|col|public.movies.release_year"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "movies",
+        "movies_release_year_idx"
+      ],
+      "writes": [
+        "s|idx|public.movies_release_year_idx",
+        "n|idx|public.movies_release_year_idx",
+        "e|idx|public.movies_release_year_idx",
+        "n|rel|public.movies_release_year_idx"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movies.release_year"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reviews",
+        "reviews_user_id_movie_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.reviews_user_id_movie_id_idx",
+        "n|idx|public.reviews_user_id_movie_id_idx",
+        "e|idx|public.reviews_user_id_movie_id_idx",
+        "n|rel|public.reviews_user_id_movie_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.user_id",
+        "n|col|public.reviews.movie_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reviews",
+        "reviews_movie_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.reviews_movie_id_idx",
+        "n|idx|public.reviews_movie_id_idx",
+        "e|idx|public.reviews_movie_id_idx",
+        "n|rel|public.reviews_movie_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.movie_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_actors"
+      ],
+      "writes": [
+        "s|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "n|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "e|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "n|con|public.movie_actors.movie_actors_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_actors",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movie_actors.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_actors"
+      ],
+      "writes": [
+        "s|fk|public.movie_actors.movie_actors_actor_id_actors_id_fkey",
+        "n|fk|public.movie_actors.movie_actors_actor_id_actors_id_fkey",
+        "e|fk|public.movie_actors.movie_actors_actor_id_actors_id_fkey",
+        "n|con|public.movie_actors.movie_actors_actor_id_actors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_actors",
+        "n|sch|public",
+        "n|tbl|public.actors",
+        "n|sch|public",
+        "n|col|public.movie_actors.actor_id",
+        "n|col|public.actors.id",
+        "e|uniqueness|public.actors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_genres"
+      ],
+      "writes": [
+        "s|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "n|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "e|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "n|con|public.movie_genres.movie_genres_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_genres",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movie_genres.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_genres"
+      ],
+      "writes": [
+        "s|fk|public.movie_genres.movie_genres_genre_id_genres_id_fkey",
+        "n|fk|public.movie_genres.movie_genres_genre_id_genres_id_fkey",
+        "e|fk|public.movie_genres.movie_genres_genre_id_genres_id_fkey",
+        "n|con|public.movie_genres.movie_genres_genre_id_genres_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_genres",
+        "n|sch|public",
+        "n|tbl|public.genres",
+        "n|sch|public",
+        "n|col|public.movie_genres.genre_id",
+        "n|col|public.genres.id",
+        "e|uniqueness|public.genres.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movies"
+      ],
+      "writes": [
+        "s|fk|public.movies.movies_director_id_directors_id_fkey",
+        "n|fk|public.movies.movies_director_id_directors_id_fkey",
+        "e|fk|public.movies.movies_director_id_directors_id_fkey",
+        "n|con|public.movies.movies_director_id_directors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|tbl|public.directors",
+        "n|sch|public",
+        "n|col|public.movies.director_id",
+        "n|col|public.directors.id",
+        "e|uniqueness|public.directors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|fk|public.reviews.reviews_user_id_users_id_fkey",
+        "n|fk|public.reviews.reviews_user_id_users_id_fkey",
+        "e|fk|public.reviews.reviews_user_id_users_id_fkey",
+        "n|con|public.reviews.reviews_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reviews.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|fk|public.reviews.reviews_movie_id_movies_id_fkey",
+        "n|fk|public.reviews.reviews_movie_id_movies_id_fkey",
+        "e|fk|public.reviews.reviews_movie_id_movies_id_fkey",
+        "n|con|public.reviews.reviews_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.reviews.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlist_movies"
+      ],
+      "writes": [
+        "s|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "n|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "e|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "n|con|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.watchlist_movies",
+        "n|sch|public",
+        "n|tbl|public.watchlists",
+        "n|sch|public",
+        "n|col|public.watchlist_movies.watchlist_id",
+        "n|col|public.watchlists.user_id",
+        "e|uniqueness|public.watchlists.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlist_movies"
+      ],
+      "writes": [
+        "s|fk|public.watchlist_movies.watchlist_movies_movie_id_movies_id_fkey",
+        "n|fk|public.watchlist_movies.watchlist_movies_movie_id_movies_id_fkey",
+        "e|fk|public.watchlist_movies.watchlist_movies_movie_id_movies_id_fkey",
+        "n|con|public.watchlist_movies.watchlist_movies_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.watchlist_movies",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.watchlist_movies.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlists"
+      ],
+      "writes": [
+        "s|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "n|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "e|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "n|con|public.watchlists.watchlists_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.watchlists",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.watchlists.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "actors",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "directors",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "genres",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "movie_actors",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "movie_genres",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "movies",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reviews",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "watchlist_movies",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "watchlists",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_roles",
+      "values": [
+        "admin",
+        "user"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "actors",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "actors_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "actors",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "actors",
+      "name": "birth_date",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "actors",
+      "name": "bio",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "directors",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "directors_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "directors",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "genres_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "slug",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "movie_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "actor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "character_name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "cast_order",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "movie_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "genre_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "movies_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "director_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "title",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "release_year",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "created_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "updated_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "reviews_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "title",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "body",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "movie_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "rating",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "created_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "updated_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "byDefault",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "role",
+      "type": "user_roles",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'user'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "password",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "phone",
+      "type": "varchar(16)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "watchlist_movies",
+      "name": "watchlist_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "watchlist_movies",
+      "name": "movie_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "watchlists",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "watchlists",
+      "name": "created_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "movie_genres_genre_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "genre_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "movies_director_id_title_release_year_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "director_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "title",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "release_year",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "movies_release_year_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "release_year",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_user_id_movie_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "movie_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_movie_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "movie_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "movie_actors_movie_id_movies_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "movie_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "movies",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "movie_actors_actor_id_actors_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "actor_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "actors",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "movie_genres_movie_id_movies_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "movie_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "movies",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "movie_genres_genre_id_genres_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "genre_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "genres",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "movies_director_id_directors_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "director_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "directors",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_movie_id_movies_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "movie_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "movies",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "watchlist_movies",
+      "name": "watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "watchlist_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "watchlists",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "watchlist_movies",
+      "name": "watchlist_movies_movie_id_movies_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "movie_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "movies",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "watchlists",
+      "name": "watchlists_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "movie_actors",
+      "name": "movie_actors_pkey",
+      "columns": [
+        "movie_id",
+        "actor_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "movie_genres",
+      "name": "movie_genres_pkey",
+      "columns": [
+        "movie_id",
+        "genre_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "watchlist_movies",
+      "name": "watchlist_movies_pkey",
+      "columns": [
+        "watchlist_id",
+        "movie_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "actors",
+      "name": "actors_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "directors",
+      "name": "directors_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "genres_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "movies",
+      "name": "movies_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "watchlists",
+      "name": "watchlists_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "genres_name_key",
+      "nameExplicit": false,
+      "columns": [
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "genres",
+      "name": "genres_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_phone_key",
+      "nameExplicit": false,
+      "columns": [
+        "phone"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "reviews",
+      "name": "reviews_rating_check",
+      "value": "\"rating\" >= 1 AND \"rating\" <= 10",
+      "entityType": "checks"
+    }
+  ]
+}

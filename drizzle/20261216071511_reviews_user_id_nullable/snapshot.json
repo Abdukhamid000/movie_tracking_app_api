@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0717e593-717e-4ff9-a9fa-26b52fc9ba00",
+  "prevIds": [
+    "d25c914b-84bc-4d83-9fd2-358ef4e36232"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "user_id"
+      ],
+      "writes": [
+        "s|colprop|public.reviews.user_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.user_id"
+      ],
+      "sqlHash": "c357e16bf5cbf500"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"reviews\",\"user_id\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0f607e91-d219-4c4c-a83a-3ab48fffb9ef",
+  "prevIds": [
+    "a4d92365-cf59-4a72-9bbb-5bf3822973d5"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_actors"
+      ],
+      "writes": [
+        "s|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "n|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "e|fk|public.movie_actors.movie_actors_movie_id_movies_id_fkey",
+        "n|con|public.movie_actors.movie_actors_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_actors",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movie_actors.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ],
+      "sqlHash": "90fb9a2ba23d62c3"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "movie_genres"
+      ],
+      "writes": [
+        "s|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "n|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "e|fk|public.movie_genres.movie_genres_movie_id_movies_id_fkey",
+        "n|con|public.movie_genres.movie_genres_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.movie_genres",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movie_genres.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ],
+      "sqlHash": "2dfeb4a087c358c3"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlist_movies"
+      ],
+      "writes": [
+        "s|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "n|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "e|fk|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey",
+        "n|con|public.watchlist_movies.watchlist_movies_watchlist_id_watchlists_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.watchlist_movies",
+        "n|sch|public",
+        "n|tbl|public.watchlists",
+        "n|sch|public",
+        "n|col|public.watchlist_movies.watchlist_id",
+        "n|col|public.watchlists.user_id",
+        "e|uniqueness|public.watchlists.user_id"
+      ],
+      "sqlHash": "90b109e71784a604"
+    },
+    {
+      "statementType": "recreate_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "watchlists"
+      ],
+      "writes": [
+        "s|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "n|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "e|fk|public.watchlists.watchlists_user_id_users_id_fkey",
+        "n|con|public.watchlists.watchlists_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.watchlists",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.watchlists.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ],
+      "sqlHash": "1a11380ed49ce82a"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"movie_actors\",\"movie_actors_movie_id_movies_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"movie_genres\",\"movie_genres_movie_id_movies_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"watchlist_movies\",\"watchlist_movies_watchlist_id_watchlists_user_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "fks\u0000[\"public\",\"watchlists\",\"watchlists_user_id_users_id_fkey\"]",
+      "set": {
+        "onDelete": "CASCADE"
+      }
+    }
+  ]
+}
