@@ -1,14 +1,14 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { DirectorsService } from './directors.service.js';
-import { CreateDirectorDto } from './dto/create-director.dto.js';
-import { UpdateDirectorDto } from './dto/update-director.dto.js';
+import { createDirectorSchema, type CreateDirectorDto } from './dto/create-director.dto.js';
+import type { UpdateDirectorDto } from './dto/update-director.dto.js';
 
 @Controller('directors')
 export class DirectorsController {
   constructor(private readonly directorsService: DirectorsService) {}
 
   @Post()
-  create(@Body() createDirectorDto: CreateDirectorDto) {
+  create(@Body({ schema: createDirectorSchema }) createDirectorDto: CreateDirectorDto) {
     return this.directorsService.create(createDirectorDto);
   }
 

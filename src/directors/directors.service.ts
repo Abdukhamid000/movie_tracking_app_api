@@ -1,15 +1,27 @@
 import { Injectable } from '@nestjs/common';
-import { CreateDirectorDto } from './dto/create-director.dto.js';
-import { UpdateDirectorDto } from './dto/update-director.dto.js';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { directors } from '../database/schema.js';
+import type { CreateDirectorDto } from './dto/create-director.dto.js';
+import type { UpdateDirectorDto } from './dto/update-director.dto.js';
 
 @Injectable()
 export class DirectorsService {
-  create(createDirectorDto: CreateDirectorDto) {
-    return 'This action adds a new director';
+  constructor(
+    @InjectDrizzle()
+    private readonly db: NodePgDatabase,
+  ) {}
+
+  async create(createDirectorDto: CreateDirectorDto) {
+    const [director] = await this.db
+      .insert(directors)
+      .values(createDirectorDto)
+      .returning();
+    return director;
   }
 
   findAll() {
-    return `This action returns all directors`;
+    return this.db.select().from(directors);
   }
 
   findOne(id: number) {

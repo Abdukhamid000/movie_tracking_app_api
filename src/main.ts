@@ -1,3 +1,4 @@
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -9,6 +10,7 @@ async function bootstrap() {
   // Closes the database pool on SIGTERM/SIGINT.
   app.enableShutdownHooks();
   app.useSecurityHeaders();
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
 
   // The docs routes bypass guards, so they are not exposed in production.
   if (process.env.NODE_ENV !== 'production') {

@@ -15,7 +15,11 @@ export class UsersService {
   ) {}
   async create(createUserDto: CreateUserDto) {
     try {
-      await this.db.insert(users).values(createUserDto);
+      const [user] = await this.db
+        .insert(users)
+        .values(createUserDto)
+        .returning();
+      return user;
     } catch (e) {
       if (
         e instanceof DrizzleQueryError &&
