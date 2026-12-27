@@ -1,8 +1,7 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { DatabaseError } from 'pg';
+import { isUniqueViolation } from '../database/errors.js';
 import { users } from '../database/schema.js';
 import type { CreateUserDto } from './dto/create-user.dto.js';
 import type { UpdateUserDto } from './dto/update-user.dto.js';
@@ -21,11 +20,7 @@ export class UsersService {
         .returning();
       return user;
     } catch (e) {
-      if (
-        e instanceof DrizzleQueryError &&
-        e.cause instanceof DatabaseError &&
-        e.cause.code === '23505'
-      ) {
+      if (isUniqueViolation(e)) {
         throw new ConflictException('Phone number is already registered');
       }
       throw e;

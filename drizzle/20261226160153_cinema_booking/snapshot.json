@@ -1,0 +1,1403 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f224116d-a43b-4496-9bd7-3e0528922ebf",
+  "prevIds": [
+    "da1cabe3-2610-4884-a5dc-83f2eb74c0d7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "booking_status"
+      ],
+      "writes": [
+        "s|enum|public.booking_status",
+        "n|enum|public.booking_status",
+        "e|enum|public.booking_status",
+        "n|type|public.booking_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking_seats"
+      ],
+      "writes": [
+        "s|tbl|public.booking_seats",
+        "n|tbl|public.booking_seats",
+        "e|tbl|public.booking_seats",
+        "n|rel|public.booking_seats",
+        "n|type|public.booking_seats",
+        "n|rel|public.booking_seats_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookings"
+      ],
+      "writes": [
+        "s|tbl|public.bookings",
+        "n|tbl|public.bookings",
+        "e|tbl|public.bookings",
+        "n|rel|public.bookings",
+        "n|type|public.bookings",
+        "n|rel|public.bookings_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.booking_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "halls"
+      ],
+      "writes": [
+        "s|tbl|public.halls",
+        "n|tbl|public.halls",
+        "e|tbl|public.halls",
+        "n|rel|public.halls",
+        "n|type|public.halls",
+        "n|rel|public.halls_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seats"
+      ],
+      "writes": [
+        "s|tbl|public.seats",
+        "n|tbl|public.seats",
+        "e|tbl|public.seats",
+        "n|rel|public.seats",
+        "n|type|public.seats",
+        "n|rel|public.seats_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "showtimes"
+      ],
+      "writes": [
+        "s|tbl|public.showtimes",
+        "n|tbl|public.showtimes",
+        "e|tbl|public.showtimes",
+        "n|rel|public.showtimes",
+        "n|type|public.showtimes",
+        "n|rel|public.showtimes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "movies",
+        "duration"
+      ],
+      "writes": [
+        "s|col|public.movies.duration",
+        "n|col|public.movies.duration",
+        "e|col|public.movies.duration"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bookings",
+        "bookings_user_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.bookings_user_id_idx",
+        "n|idx|public.bookings_user_id_idx",
+        "e|idx|public.bookings_user_id_idx",
+        "n|rel|public.bookings_user_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|col|public.bookings.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bookings",
+        "bookings_showtime_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.bookings_showtime_id_idx",
+        "n|idx|public.bookings_showtime_id_idx",
+        "e|idx|public.bookings_showtime_id_idx",
+        "n|rel|public.bookings_showtime_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|col|public.bookings.showtime_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bookings",
+        "bookings_status_expires_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.bookings_status_expires_at_idx",
+        "n|idx|public.bookings_status_expires_at_idx",
+        "e|idx|public.bookings_status_expires_at_idx",
+        "n|rel|public.bookings_status_expires_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|col|public.bookings.status",
+        "n|col|public.bookings.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seats",
+        "seats_hall_id_row_seat_number_idx"
+      ],
+      "writes": [
+        "s|idx|public.seats_hall_id_row_seat_number_idx",
+        "n|idx|public.seats_hall_id_row_seat_number_idx",
+        "e|idx|public.seats_hall_id_row_seat_number_idx",
+        "n|rel|public.seats_hall_id_row_seat_number_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seats",
+        "n|sch|public",
+        "n|col|public.seats.hall_id",
+        "n|col|public.seats.row",
+        "n|col|public.seats.seat_number"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "showtimes",
+        "showtimes_hall_id_starts_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.showtimes_hall_id_starts_at_idx",
+        "n|idx|public.showtimes_hall_id_starts_at_idx",
+        "e|idx|public.showtimes_hall_id_starts_at_idx",
+        "n|rel|public.showtimes_hall_id_starts_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|col|public.showtimes.hall_id",
+        "n|col|public.showtimes.starts_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "showtimes",
+        "showtimes_movie_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.showtimes_movie_id_idx",
+        "n|idx|public.showtimes_movie_id_idx",
+        "e|idx|public.showtimes_movie_id_idx",
+        "n|rel|public.showtimes_movie_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|col|public.showtimes.movie_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking_seats"
+      ],
+      "writes": [
+        "s|fk|public.booking_seats.booking_seats_booking_id_bookings_id_fkey",
+        "n|fk|public.booking_seats.booking_seats_booking_id_bookings_id_fkey",
+        "e|fk|public.booking_seats.booking_seats_booking_id_bookings_id_fkey",
+        "n|con|public.booking_seats.booking_seats_booking_id_bookings_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking_seats",
+        "n|sch|public",
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|col|public.booking_seats.booking_id",
+        "n|col|public.bookings.id",
+        "e|uniqueness|public.bookings.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking_seats"
+      ],
+      "writes": [
+        "s|fk|public.booking_seats.booking_seats_seat_id_seats_id_fkey",
+        "n|fk|public.booking_seats.booking_seats_seat_id_seats_id_fkey",
+        "e|fk|public.booking_seats.booking_seats_seat_id_seats_id_fkey",
+        "n|con|public.booking_seats.booking_seats_seat_id_seats_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking_seats",
+        "n|sch|public",
+        "n|tbl|public.seats",
+        "n|sch|public",
+        "n|col|public.booking_seats.seat_id",
+        "n|col|public.seats.id",
+        "e|uniqueness|public.seats.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "booking_seats"
+      ],
+      "writes": [
+        "s|fk|public.booking_seats.booking_seats_showtime_id_showtimes_id_fkey",
+        "n|fk|public.booking_seats.booking_seats_showtime_id_showtimes_id_fkey",
+        "e|fk|public.booking_seats.booking_seats_showtime_id_showtimes_id_fkey",
+        "n|con|public.booking_seats.booking_seats_showtime_id_showtimes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.booking_seats",
+        "n|sch|public",
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|col|public.booking_seats.showtime_id",
+        "n|col|public.showtimes.id",
+        "e|uniqueness|public.showtimes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookings"
+      ],
+      "writes": [
+        "s|fk|public.bookings.bookings_showtime_id_showtimes_id_fkey",
+        "n|fk|public.bookings.bookings_showtime_id_showtimes_id_fkey",
+        "e|fk|public.bookings.bookings_showtime_id_showtimes_id_fkey",
+        "n|con|public.bookings.bookings_showtime_id_showtimes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|col|public.bookings.showtime_id",
+        "n|col|public.showtimes.id",
+        "e|uniqueness|public.showtimes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookings"
+      ],
+      "writes": [
+        "s|fk|public.bookings.bookings_user_id_users_id_fkey",
+        "n|fk|public.bookings.bookings_user_id_users_id_fkey",
+        "e|fk|public.bookings.bookings_user_id_users_id_fkey",
+        "n|con|public.bookings.bookings_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bookings",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.bookings.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seats"
+      ],
+      "writes": [
+        "s|fk|public.seats.seats_hall_id_halls_id_fkey",
+        "n|fk|public.seats.seats_hall_id_halls_id_fkey",
+        "e|fk|public.seats.seats_hall_id_halls_id_fkey",
+        "n|con|public.seats.seats_hall_id_halls_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.seats",
+        "n|sch|public",
+        "n|tbl|public.halls",
+        "n|sch|public",
+        "n|col|public.seats.hall_id",
+        "n|col|public.halls.id",
+        "e|uniqueness|public.halls.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "showtimes"
+      ],
+      "writes": [
+        "s|fk|public.showtimes.showtimes_hall_id_halls_id_fkey",
+        "n|fk|public.showtimes.showtimes_hall_id_halls_id_fkey",
+        "e|fk|public.showtimes.showtimes_hall_id_halls_id_fkey",
+        "n|con|public.showtimes.showtimes_hall_id_halls_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|tbl|public.halls",
+        "n|sch|public",
+        "n|col|public.showtimes.hall_id",
+        "n|col|public.halls.id",
+        "e|uniqueness|public.halls.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "showtimes"
+      ],
+      "writes": [
+        "s|fk|public.showtimes.showtimes_movie_id_movies_id_fkey",
+        "n|fk|public.showtimes.showtimes_movie_id_movies_id_fkey",
+        "e|fk|public.showtimes.showtimes_movie_id_movies_id_fkey",
+        "n|con|public.showtimes.showtimes_movie_id_movies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.showtimes",
+        "n|sch|public",
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.showtimes.movie_id",
+        "n|col|public.movies.id",
+        "e|uniqueness|public.movies.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "booking_seats",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "bookings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "halls",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seats",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "showtimes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "booking_status",
+        "values": [
+          "pending",
+          "paid",
+          "canceled",
+          "expired"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "booking_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "seat_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "showtime_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "byDefault",
+          "name": "bookings_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "showtime_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "user_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "total_price",
+        "type": "numeric(10,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "status",
+        "type": "booking_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "halls",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "byDefault",
+          "name": "halls_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "halls",
+        "name": "name",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "halls",
+        "name": "row_count",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "halls",
+        "name": "seat_count",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "movies",
+        "name": "duration",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "byDefault",
+          "name": "seats_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "hall_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "row",
+        "type": "varchar(2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "seat_number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "byDefault",
+          "name": "showtimes_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "hall_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "movie_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "price",
+        "type": "numeric(10,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "starts_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "ends_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_user_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_showtime_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "showtime_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_status_expires_at_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "expires_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "seats_hall_id_row_seat_number_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "hall_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "row",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "seat_number",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "showtimes_hall_id_starts_at_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "hall_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "starts_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "showtimes_movie_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "movie_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "booking_seats_booking_id_bookings_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "booking_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "bookings",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "booking_seats_seat_id_seats_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "seat_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seats",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "booking_seats_showtime_id_showtimes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "showtime_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "showtimes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_showtime_id_showtimes_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "showtime_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "showtimes",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "seats_hall_id_halls_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "hall_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "halls",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "showtimes_hall_id_halls_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "hall_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "halls",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "showtimes_movie_id_movies_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "movie_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "movies",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "booking_seats",
+        "name": "booking_seats_pkey",
+        "columns": [
+          "showtime_id",
+          "seat_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "bookings",
+        "name": "bookings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "halls",
+        "name": "halls_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seats",
+        "name": "seats_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "showtimes",
+        "name": "showtimes_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

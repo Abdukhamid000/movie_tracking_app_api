@@ -1,0 +1,195 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "da1cabe3-2610-4884-a5dc-83f2eb74c0d7",
+  "prevIds": [
+    "0f607e91-d219-4c4c-a83a-3ab48fffb9ef"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "movies",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.movies.created_at.type",
+        "s|colprop|public.movies.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movies.created_at"
+      ],
+      "sqlHash": "7cb4837719e7b607"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "movies",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.movies.updated_at.type",
+        "s|colprop|public.movies.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movies.updated_at"
+      ],
+      "sqlHash": "f6099d7bb8a39071"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.reviews.created_at.type",
+        "s|colprop|public.reviews.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.created_at"
+      ],
+      "sqlHash": "47c764b203bab4ff"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.reviews.updated_at.type",
+        "s|colprop|public.reviews.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.updated_at"
+      ],
+      "sqlHash": "b9208161c70b5e4a"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.users.created_at.type",
+        "s|colprop|public.users.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.created_at"
+      ],
+      "sqlHash": "b6078d89aa1555e1"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.users.updated_at.type",
+        "s|colprop|public.users.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.updated_at"
+      ],
+      "sqlHash": "06fe1fc97a4f4681"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "watchlists",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.watchlists.created_at.type",
+        "s|colprop|public.watchlists.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.watchlists",
+        "n|sch|public",
+        "n|col|public.watchlists.created_at"
+      ],
+      "sqlHash": "a6f0ad8a5223ea90"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"movies\",\"created_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"movies\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"reviews\",\"created_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"reviews\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"users\",\"created_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"users\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"watchlists\",\"created_at\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    }
+  ]
+}

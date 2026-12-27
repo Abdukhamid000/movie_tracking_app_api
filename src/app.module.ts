@@ -4,6 +4,10 @@ import { envSchema } from './config/env.schema.js';
 import { DatabaseModule } from './database/database.module.js';
 import { UsersModule } from './users/users.module.js';
 import { DirectorsModule } from './directors/directors.module.js';
+import { MoviesModule } from './movies/movies.module.js';
+import { ReviewsModule } from './reviews/reviews.module.js';
+import { HallsModule } from './halls/halls.module.js';
+import { ShowtimesModule } from './showtimes/showtimes.module.js';
 
 @Module({
   imports: [
@@ -14,6 +18,10 @@ import { DirectorsModule } from './directors/directors.module.js';
     DatabaseModule,
     UsersModule,
     DirectorsModule,
+    MoviesModule,
+    ReviewsModule,
+    HallsModule,
+    ShowtimesModule,
   ],
 })
 export class AppModule {}
