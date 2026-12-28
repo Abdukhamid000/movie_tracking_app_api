@@ -1,14 +1,27 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { BookingsService } from './bookings.service.js';
-import { CreateBookingDto } from './dto/create-booking.dto.js';
-import { UpdateBookingDto } from './dto/update-booking.dto.js';
+import {
+  createBookingSchema,
+  type CreateBookingDto,
+} from './dto/create-booking.dto.js';
+import type { UpdateBookingDto } from './dto/update-booking.dto.js';
 
 @Controller('bookings')
 export class BookingsController {
   constructor(private readonly bookingsService: BookingsService) {}
 
   @Post()
-  create(@Body() createBookingDto: CreateBookingDto) {
+  create(
+    @Body({ schema: createBookingSchema }) createBookingDto: CreateBookingDto,
+  ) {
     return this.bookingsService.create(createBookingDto);
   }
 

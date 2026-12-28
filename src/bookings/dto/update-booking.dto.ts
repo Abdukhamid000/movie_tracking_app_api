@@ -1,4 +1,6 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateBookingDto } from './create-booking.dto.js';
+import { z } from 'zod';
+import { createBookingSchema } from './create-booking.dto.js';
 
-export class UpdateBookingDto extends PartialType(CreateBookingDto) {}
+export const updateBookingSchema = createBookingSchema.partial();
+
+export type UpdateBookingDto = z.infer<typeof updateBookingSchema>;

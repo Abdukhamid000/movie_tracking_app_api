@@ -58,7 +58,7 @@ export class ShowtimesService {
   }
 
   findAll() {
-    return `This action returns all showtimes`;
+    return this.db.select().from(showtimes);
   }
 
   findOne(id: number) {
