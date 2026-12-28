@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
+import { DataInterceptor } from './common/data.interceptor.js';
 import type { Env } from './config/env.schema.js';
 
 async function bootstrap() {
@@ -11,6 +12,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
   app.useSecurityHeaders();
   app.useGlobalPipes(new StandardSchemaValidationPipe());
+  app.useGlobalInterceptors(new DataInterceptor());
 
   // The docs routes bypass guards, so they are not exposed in production.
   if (process.env.NODE_ENV !== 'production') {

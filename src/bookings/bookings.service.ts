@@ -130,7 +130,7 @@ export class BookingsService {
   }
 
   findAll() {
-    return `This action returns all bookings`;
+    return this.db.select().from(bookings);
   }
 
   findOne(id: number) {
