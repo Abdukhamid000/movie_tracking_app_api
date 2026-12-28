@@ -10,9 +10,12 @@ import type { UpdateReviewDto } from './dto/update-review.dto.js';
 export class ReviewsService {
   constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
 
-  async create(createReviewDto: CreateReviewDto) {
+  async create(userId: number, createReviewDto: CreateReviewDto) {
     try {
-      return await this.db.insert(reviews).values(createReviewDto).returning();
+      return await this.db
+        .insert(reviews)
+        .values({ ...createReviewDto, userId })
+        .returning();
     } catch (e) {
       if (isUniqueViolation(e)) {
         throw new ConflictException('User and movie should be unique');

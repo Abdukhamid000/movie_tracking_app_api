@@ -1,10 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
 import { BookingsModule } from './bookings/bookings.module.js';
 import { envSchema } from './config/env.schema.js';
 import { DatabaseModule } from './database/database.module.js';
 import { DirectorsModule } from './directors/directors.module.js';
+import { AuthGuard } from './guards/jwt-auth.guard.js';
 import { HallsModule } from './halls/halls.module.js';
 import { MoviesModule } from './movies/movies.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
@@ -27,5 +29,6 @@ import { UsersModule } from './users/users.module.js';
     ShowtimesModule,
     BookingsModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })
 export class AppModule {}

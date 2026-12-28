@@ -5,8 +5,9 @@ import {
 } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { and, eq, inArray, lt } from 'drizzle-orm';
+import { and, desc, eq, inArray, lt } from 'drizzle-orm';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import type { PaginationDto } from '../common/pagination.dto.js';
 import {
   isForeignKeyViolation,
   isUniqueViolation,
@@ -25,7 +26,7 @@ import { UpdateBookingDto } from './dto/update-booking.dto.js';
 export class BookingsService {
   constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
 
-  async create(createBookingDto: CreateBookingDto) {
+  async create(userId: number, createBookingDto: CreateBookingDto) {
     const [foundShowtime] = await this.db
       .select()
       .from(showtimes)
@@ -39,7 +40,7 @@ export class BookingsService {
     const [user] = await this.db
       .select({ id: users.id })
       .from(users)
-      .where(eq(users.id, createBookingDto.userId));
+      .where(eq(users.id, userId));
 
     if (!user) throw new NotFoundException('User not found');
 
@@ -65,6 +66,7 @@ export class BookingsService {
 
     const newBooking = {
       ...createBookingDto,
+      userId,
       expiresAt: new Date(Date.now() + 5 * 60_000),
       totalPrice: (totalCents / 100).toFixed(2),
     };
@@ -129,8 +131,18 @@ export class BookingsService {
     });
   }
 
-  findAll() {
-    return this.db.select().from(bookings);
+  findAll(userId: number) {
+    return this.db.select().from(bookings).where(eq(bookings.userId, userId));
+  }
+
+  /** Returns the bookings of all users, newest first. */
+  findAllForAdmin({ page, limit }: PaginationDto) {
+    return this.db
+      .select()
+      .from(bookings)
+      .orderBy(desc(bookings.id))
+      .limit(limit)
+      .offset((page - 1) * limit);
   }
 
   findOne(id: number) {

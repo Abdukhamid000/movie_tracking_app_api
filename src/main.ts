@@ -19,6 +19,9 @@ async function bootstrap() {
     const openApiConfig = new DocumentBuilder()
       .setTitle('Movie Tracking API')
       .setVersion('1.0')
+      .addBearerAuth()
+      // Sends the token with every request, so controllers need no decorator.
+      .addSecurityRequirements('bearer')
       .build();
     SwaggerModule.setup('api', app, () =>
       SwaggerModule.createDocument(app, openApiConfig),

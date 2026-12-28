@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
+import { UserId } from '../decorators/user-id.decorator.js';
 import { BookingsService } from './bookings.service.js';
 import {
   createBookingSchema,
@@ -20,14 +21,15 @@ export class BookingsController {
 
   @Post()
   create(
+    @UserId() userId: number,
     @Body({ schema: createBookingSchema }) createBookingDto: CreateBookingDto,
   ) {
-    return this.bookingsService.create(createBookingDto);
+    return this.bookingsService.create(userId, createBookingDto);
   }
 
   @Get()
-  findAll() {
-    return this.bookingsService.findAll();
+  findAll(@UserId() userId: number) {
+    return this.bookingsService.findAll(userId);
   }
 
   @Get(':id')
