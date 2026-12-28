@@ -1,14 +1,28 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { ShowtimesService } from './showtimes.service.js';
-import type { CreateShowtimeDto } from './dto/create-showtime.dto.js';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import {
+  createShowtimeSchema,
+  type CreateShowtimeDto,
+} from './dto/create-showtime.dto.js';
 import type { UpdateShowtimeDto } from './dto/update-showtime.dto.js';
+import { ShowtimesService } from './showtimes.service.js';
 
 @Controller('showtimes')
 export class ShowtimesController {
   constructor(private readonly showtimesService: ShowtimesService) {}
 
   @Post()
-  create(@Body() createShowtimeDto: CreateShowtimeDto) {
+  create(
+    @Body({ schema: createShowtimeSchema })
+    createShowtimeDto: CreateShowtimeDto,
+  ) {
     return this.showtimesService.create(createShowtimeDto);
   }
 
@@ -23,7 +37,10 @@ export class ShowtimesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateShowtimeDto: UpdateShowtimeDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateShowtimeDto: UpdateShowtimeDto,
+  ) {
     return this.showtimesService.update(+id, updateShowtimeDto);
   }
 

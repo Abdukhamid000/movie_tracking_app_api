@@ -8,6 +8,7 @@ import { MoviesModule } from './movies/movies.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
 import { HallsModule } from './halls/halls.module.js';
 import { ShowtimesModule } from './showtimes/showtimes.module.js';
+import { BookingsModule } from './bookings/bookings.module.js';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ShowtimesModule } from './showtimes/showtimes.module.js';
     ReviewsModule,
     HallsModule,
     ShowtimesModule,
+    BookingsModule,
   ],
 })
 export class AppModule {}
