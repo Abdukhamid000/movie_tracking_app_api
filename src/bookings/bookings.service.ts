@@ -4,7 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { and, eq, inArray } from 'drizzle-orm';
+import { Cron, CronExpression } from '@nestjs/schedule';
+import { and, eq, inArray, lt } from 'drizzle-orm';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   isForeignKeyViolation,
@@ -100,6 +101,32 @@ export class BookingsService {
       }
       throw e;
     }
+  }
+
+  @Cron(CronExpression.EVERY_MINUTE)
+  async expireBookings() {
+    await this.db.transaction(async (tx) => {
+      // 1. update the expired bookings, and return their ids
+      const expiredBookings = await tx
+        .update(bookings)
+        .set({ status: 'expired' })
+        .where(
+          and(
+            eq(bookings.status, 'pending'),
+            lt(bookings.expiresAt, new Date()),
+          ),
+        )
+        .returning({ id: bookings.id });
+
+      if (expiredBookings.length === 0) return;
+
+      await tx.delete(bookingSeats).where(
+        inArray(
+          bookingSeats.bookingId,
+          expiredBookings.map((item) => item.id),
+        ),
+      );
+    });
   }
 
   findAll() {

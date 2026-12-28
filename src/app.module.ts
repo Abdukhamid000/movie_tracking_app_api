@@ -1,14 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
+import { BookingsModule } from './bookings/bookings.module.js';
 import { envSchema } from './config/env.schema.js';
 import { DatabaseModule } from './database/database.module.js';
-import { UsersModule } from './users/users.module.js';
 import { DirectorsModule } from './directors/directors.module.js';
+import { HallsModule } from './halls/halls.module.js';
 import { MoviesModule } from './movies/movies.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
-import { HallsModule } from './halls/halls.module.js';
 import { ShowtimesModule } from './showtimes/showtimes.module.js';
-import { BookingsModule } from './bookings/bookings.module.js';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { BookingsModule } from './bookings/bookings.module.js';
       isGlobal: true,
       validationSchema: envSchema,
     }),
+    ScheduleModule.forRoot(),
     DatabaseModule,
     UsersModule,
     DirectorsModule,
