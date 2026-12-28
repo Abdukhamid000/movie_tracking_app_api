@@ -1,3 +1,5 @@
 allowBuilds:
   '@scarf/scarf': set this to true or false
+  # Not needed: argon2 ships prebuilt binaries.
+  argon2: false
   pnpm: false
