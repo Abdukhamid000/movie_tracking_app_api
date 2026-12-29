@@ -6,7 +6,10 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+import { Public } from '../decorators/public.decorator.js';
+import { AdminGuard } from '../guards/admin.guard.js';
 import {
   createShowtimeSchema,
   type CreateShowtimeDto,
@@ -18,6 +21,7 @@ import { ShowtimesService } from './showtimes.service.js';
 export class ShowtimesController {
   constructor(private readonly showtimesService: ShowtimesService) {}
 
+  @UseGuards(AdminGuard)
   @Post()
   create(
     @Body({ schema: createShowtimeSchema })
@@ -26,16 +30,19 @@ export class ShowtimesController {
     return this.showtimesService.create(createShowtimeDto);
   }
 
+  @Public()
   @Get()
   findAll() {
     return this.showtimesService.findAll();
   }
 
+  @Public()
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.showtimesService.findOne(+id);
   }
 
+  @UseGuards(AdminGuard)
   @Patch(':id')
   update(
     @Param('id') id: string,
@@ -44,6 +51,7 @@ export class ShowtimesController {
     return this.showtimesService.update(+id, updateShowtimeDto);
   }
 
+  @UseGuards(AdminGuard)
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.showtimesService.remove(+id);
