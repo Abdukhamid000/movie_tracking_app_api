@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "328f2851-2fa1-444c-99be-3313ded01d33",
+  "prevIds": [
+    "6b0910cd-98ea-4a6c-9423-13e44b1a18a0"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "movies",
+        "image_key"
+      ],
+      "writes": [
+        "s|col|public.movies.image_key",
+        "n|col|public.movies.image_key",
+        "e|col|public.movies.image_key"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "movies",
+        "name": "image_key",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

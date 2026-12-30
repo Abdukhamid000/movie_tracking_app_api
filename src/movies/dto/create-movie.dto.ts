@@ -1,6 +1,12 @@
-import { createInsertSchema } from 'drizzle-orm/zod';
+import type { SchemaObject } from '@nestjs/swagger';
+import { createSchemaFactory } from 'drizzle-orm/zod';
 import { z } from 'zod';
 import { movies } from '../../database/schema.js';
+
+// The form is multipart (it carries the image), so numbers arrive as text.
+const { createInsertSchema } = createSchemaFactory({
+  coerce: { number: true },
+});
 
 export const createMovieSchema = createInsertSchema(movies, {
   directorId: (schema) => schema.positive(),
@@ -17,3 +23,9 @@ export const createMovieSchema = createInsertSchema(movies, {
 });
 
 export type CreateMovieDto = z.infer<typeof createMovieSchema>;
+
+/** Only for Swagger: the form's fields plus the image, which Multer handles. */
+export const createMovieFormSchema = z.toJSONSchema(
+  createMovieSchema.extend({ image: z.file() }),
+  { target: 'openapi-3.0', io: 'input' },
+) as SchemaObject;

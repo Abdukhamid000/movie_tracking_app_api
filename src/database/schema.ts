@@ -69,6 +69,7 @@ export const movies = pgTable(
     releaseYear: integer('release_year').notNull(),
     /** In minutes. */
     duration: integer('duration').notNull(),
+    imageKey: varchar('image_key', { length: 255 }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

@@ -1,13 +1,16 @@
 import {
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { ilike } from 'drizzle-orm';
+import { InjectDisk, StorageDisk } from '@nestjs/storage';
+import { eq, ilike } from 'drizzle-orm';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   isForeignKeyViolation,
+  isRestrictViolation,
   isUniqueViolation,
 } from '../database/errors.js';
 import { movies } from '../database/schema.js';
@@ -16,15 +19,20 @@ import type { UpdateMovieDto } from './dto/update-movie.dto.js';
 
 @Injectable()
 export class MoviesService {
-  constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
+  private readonly logger = new Logger(MoviesService.name);
+  constructor(
+    @InjectDrizzle() private readonly db: NodePgDatabase,
+    @InjectDisk('images') private readonly images: StorageDisk,
+  ) {}
 
-  async create(createMovieDto: CreateMovieDto) {
+  async create(createMovieDto: CreateMovieDto, imageKey: string) {
     try {
       const [movie] = await this.db
         .insert(movies)
-        .values(createMovieDto)
+        .values({ ...createMovieDto, imageKey })
         .returning();
-      return movie;
+      // An insert that doesn't throw always returns its row.
+      return this.withImageUrl(movie!);
     } catch (e) {
       if (isForeignKeyViolation(e)) {
         throw new NotFoundException('Director not found');
@@ -40,11 +48,12 @@ export class MoviesService {
   }
 
   async findAll(title?: string) {
-    return this.db
+    const rows = await this.db
       .select()
       .from(movies)
-      .where(title ? ilike(movies.title, `\%${title}\%`) : undefined)
+      .where(title ? ilike(movies.title, `%${title}%`) : undefined)
       .orderBy(movies.title, movies.id);
+    return rows.map((movie) => this.withImageUrl(movie));
   }
 
   findOne(id: number) {
@@ -55,7 +64,31 @@ export class MoviesService {
     return `This action updates a #${id} movie`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} movie`;
+  async remove(id: number) {
+    try {
+      const [movie] = await this.db
+        .delete(movies)
+        .where(eq(movies.id, id))
+        .returning();
+
+      if (!movie) throw new NotFoundException('Movie not found');
+      try {
+        await this.images.delete(movie.imageKey);
+      } catch (e) {
+        this.logger.error(`Could not delete image ${movie.imageKey}`, e);
+      }
+    } catch (e) {
+      if (isRestrictViolation(e)) {
+        throw new ConflictException(
+          'This movie has showtimes, so it cannot be deleted',
+        );
+      }
+
+      throw e;
+    }
+  }
+
+  private withImageUrl({ imageKey, ...movie }: typeof movies.$inferSelect) {
+    return { ...movie, imageUrl: this.images.url(imageKey) };
   }
 }

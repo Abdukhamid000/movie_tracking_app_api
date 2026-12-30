@@ -1,0 +1,1 @@
+ALTER TABLE "movies" ADD COLUMN "image_key" varchar(255) NOT NULL;
