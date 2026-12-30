@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { Public } from '../decorators/public.decorator.js';
@@ -14,6 +15,10 @@ import {
   createMovieSchema,
   type CreateMovieDto,
 } from './dto/create-movie.dto.js';
+import {
+  moviesQuerySchema,
+  type MoviesQueryDto,
+} from './dto/movies-query.dto.js';
 import type { UpdateMovieDto } from './dto/update-movie.dto.js';
 import { MoviesService } from './movies.service.js';
 
@@ -29,8 +34,8 @@ export class MoviesController {
 
   @Public()
   @Get()
-  findAll() {
-    return this.moviesService.findAll();
+  findAll(@Query({ schema: moviesQuerySchema }) { title }: MoviesQueryDto) {
+    return this.moviesService.findAll(title);
   }
 
   @Public()

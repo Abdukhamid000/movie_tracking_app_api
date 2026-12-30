@@ -83,6 +83,7 @@ export const movies = pgTable(
       t.releaseYear,
     ),
     index('movies_release_year_idx').on(t.releaseYear),
+    index('movies_title_trgm_idx').using('gin', t.title.op('gin_trgm_ops')),
   ],
 );
 

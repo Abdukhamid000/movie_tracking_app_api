@@ -1,0 +1,59 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6b0910cd-98ea-4a6c-9423-13e44b1a18a0",
+  "prevIds": [
+    "2db26624-ed91-4b31-b20d-3b86c3171588"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "movies",
+        "movies_title_trgm_idx"
+      ],
+      "writes": [
+        "s|idx|public.movies_title_trgm_idx",
+        "n|idx|public.movies_title_trgm_idx",
+        "e|idx|public.movies_title_trgm_idx",
+        "n|rel|public.movies_title_trgm_idx"
+      ],
+      "reads": [
+        "n|tbl|public.movies",
+        "n|sch|public",
+        "n|col|public.movies.title"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "movies",
+        "name": "movies_title_trgm_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "title",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
+import { ilike } from 'drizzle-orm';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   isForeignKeyViolation,
@@ -38,8 +39,12 @@ export class MoviesService {
     }
   }
 
-  findAll() {
-    return this.db.select().from(movies);
+  async findAll(title?: string) {
+    return this.db
+      .select()
+      .from(movies)
+      .where(title ? ilike(movies.title, `\%${title}\%`) : undefined)
+      .orderBy(movies.title, movies.id);
   }
 
   findOne(id: number) {

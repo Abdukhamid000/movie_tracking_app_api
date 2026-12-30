@@ -1,4 +1,18 @@
 services:
+  # api:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   env_file: .env
+  #   ports:
+  #     - '3000:3000'
+  #   environment:
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #   restart: unless-stopped
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
   db:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -7,7 +21,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - '127.0.0.1:${DB_PORT}:5432'
+      - 127.0.0.1:5432:5432
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:

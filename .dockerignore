@@ -1,0 +1,32 @@
+# Dependencies & unused lockfiles (keeps build fast and prevents host OS conflicts)
+node_modules
+pnpm-lock.yaml
+yarn.lock
+
+# Build outputs & caches (will be freshly compiled inside Docker)
+dist
+build
+.nest
+*.tsbuildinfo
+
+# Secrets & local environment files (critical for security)
+.env
+.env.*
+!.env.example
+
+# Version control & Docker files
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs, tests & IDE files
+npm-debug.log*
+pnpm-debug.log*
+logs
+*.log
+coverage
+.vscode
+.idea
+.DS_Store
