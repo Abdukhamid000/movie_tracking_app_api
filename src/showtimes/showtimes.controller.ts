@@ -4,8 +4,10 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { Public } from '../decorators/public.decorator.js';
@@ -14,6 +16,10 @@ import {
   createShowtimeSchema,
   type CreateShowtimeDto,
 } from './dto/create-showtime.dto.js';
+import {
+  showtimesQuerySchema,
+  type ShowtimesQueryDto,
+} from './dto/showtimes-query.dto.js';
 import type { UpdateShowtimeDto } from './dto/update-showtime.dto.js';
 import { ShowtimesService } from './showtimes.service.js';
 
@@ -32,14 +38,22 @@ export class ShowtimesController {
 
   @Public()
   @Get()
-  findAll() {
-    return this.showtimesService.findAll();
+  findAll(
+    @Query({ schema: showtimesQuerySchema }) { movieId }: ShowtimesQueryDto,
+  ) {
+    return this.showtimesService.findUpcoming(movieId);
   }
 
   @Public()
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.showtimesService.findOne(+id);
+  }
+
+  @Public()
+  @Get(':id/seats')
+  findSeats(@Param('id', ParseIntPipe) id: number) {
+    return this.showtimesService.findAllSeats(id);
   }
 
   @UseGuards(AdminGuard)
