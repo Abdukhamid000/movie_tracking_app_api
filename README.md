@@ -1,132 +1,167 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Movie Tracking API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A REST API for a cinema. Visitors can browse movies, showtimes and reviews. Users can write reviews and book seats. Admins manage movies, halls and showtimes.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Built with [NestJS 12](https://docs.nestjs.com), PostgreSQL 18, [Drizzle ORM](https://orm.drizzle.team) and [Zod](https://zod.dev).
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Register and log in with a phone number and password (JWT)
+- Movie list with title search and preview images
+- Showtimes, with free and booked seats for each one
+- Seat booking: a seat can be booked only once per showtime, and an unpaid booking expires after 5 minutes
+- Reviews: one per user for each movie, and only the author can edit or delete it
+- Admin-only routes
+- Rate limiting
 
-## Project setup
+## Getting started
+
+You need Node.js 24, pnpm and Docker.
+
+**1. Install the packages**
 
 ```bash
-$ pnpm install
+pnpm install
 ```
 
-## Compile and run the project
+**2. Create a `.env` file** in the project folder
 
 ```bash
-# development
-$ pnpm run start
+PORT=3000
 
-# watch mode
-$ pnpm run start:dev
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=change-me
+DB_NAME=movies
 
-# production mode
-$ pnpm run start:prod
+# At least 32 characters. Create one with: openssl rand -base64 48
+JWT_SECRET=
+
+STORAGE_DRIVER=local
+IMAGES_URL=http://localhost:3000/images
 ```
 
-## Run tests
+**3. Start the database and create the tables**
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+docker compose up -d db
+pnpm exec drizzle-kit migrate
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+**4. Start the API**
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+pnpm start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The API runs on `http://localhost:3000`. Swagger is on [`/api`](http://localhost:3000/api), except when `NODE_ENV=production`.
 
-## Observability
+### Create the first admin
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+New users always get the `user` role. Register with `POST /users`, then change the role in the database:
 
 ```bash
-$ npx @nestjs/observe link
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand:
-
-```bash
-$ pnpm install @nestjs/observe
+```sql
+UPDATE users SET role = 'admin' WHERE phone = '+998901234567';
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+To get something to book, create a director, a movie, a hall (its seats are created automatically) and a showtime, in that order.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+## Environment variables
 
-## Resources
+| Variable                                                  | Required  | Description                                         |
+| --------------------------------------------------------- | --------- | --------------------------------------------------- |
+| `PORT`                                                    | no        | Port of the API. Default: `3000`                    |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | yes       | PostgreSQL connection                               |
+| `JWT_SECRET`                                              | yes       | Signs the login tokens. At least 32 characters      |
+| `IMAGES_URL`                                              | yes       | Public address of the images, without the file name |
+| `STORAGE_DRIVER`                                          | no        | `local` (default) or `s3`                           |
+| `S3_REGION`, `S3_BUCKET`                                  | with `s3` | Where the images are stored                         |
+| `S3_ENDPOINT`                                             | no        | For S3-compatible services such as Cloudflare R2    |
 
-Check out a few resources that may come in handy when working with NestJS:
+With `local`, images are saved in `storage/images`. With `s3`, the AWS credentials are also needed (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`), and `IMAGES_URL` must point to the bucket's public address.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## API
 
-## Support
+Send the token from `POST /auth/login` with every request that needs a login:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```
+Authorization: Bearer <accessToken>
+```
 
-## Stay in touch
+Successful JSON responses are wrapped in `data`:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```json
+{ "data": { "id": 1, "title": "Doom" } }
+```
 
-## License
+| Method   | Route                          | Access | Description                                                               |
+| -------- | ------------------------------ | ------ | ------------------------------------------------------------------------- |
+| `POST`   | `/users`                       | public | Register                                                                  |
+| `POST`   | `/auth/login`                  | public | Log in. The token is valid for 1 hour                                     |
+| `GET`    | `/movies?title=`               | public | List or search movies                                                     |
+| `GET`    | `/movies/:id`                  | public | One movie                                                                 |
+| `GET`    | `/movies/:id/reviews`          | public | Reviews of a movie, newest first                                          |
+| `GET`    | `/images/:file`                | public | A movie image (local storage)                                             |
+| `GET`    | `/showtimes?movieId=`          | public | Upcoming showtimes, soonest first                                         |
+| `GET`    | `/showtimes/:id/seats`         | public | All seats of the hall, with `isBooked`                                    |
+| `GET`    | `/directors`                   | user   | List directors                                                            |
+| `POST`   | `/reviews`                     | user   | Write a review                                                            |
+| `PATCH`  | `/reviews/:id`                 | author | Edit the title or body                                                    |
+| `DELETE` | `/reviews/:id`                 | author | Delete a review                                                           |
+| `POST`   | `/bookings`                    | user   | Book seats for a showtime                                                 |
+| `GET`    | `/bookings`                    | user   | Your bookings                                                             |
+| `POST`   | `/directors`                   | admin  | Add a director                                                            |
+| `POST`   | `/movies`                      | admin  | Add a movie. Multipart form with a JPEG, PNG or WebP `image`, up to 5 MiB |
+| `DELETE` | `/movies/:id`                  | admin  | Delete a movie that has no showtimes                                      |
+| `POST`   | `/halls`                       | admin  | Add a hall and its seats                                                  |
+| `POST`   | `/halls/:id/seats`             | admin  | Add one seat                                                              |
+| `POST`   | `/showtimes`                   | admin  | Add a showtime. Showtimes in one hall can't overlap                       |
+| `GET`    | `/users`                       | admin  | List users                                                                |
+| `GET`    | `/admin/bookings?page=&limit=` | admin  | All bookings                                                              |
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+**Rate limits**, per IP address: 100 requests a minute to each route, and 5 a minute for login and register. Images have no limit. Over the limit, the API answers `429`.
+
+## Not finished yet
+
+- Paying for a booking, so for now every booking expires
+- Canceling a booking
+- Updating movies, and updating or deleting directors, showtimes and users
+- Watchlists, actors and genres (only the tables exist)
+- CORS for a web client on another address
+- Automated tests: the generated ones don't pass yet
+
+Some of these routes already appear in Swagger, but they only return placeholder text.
+
+## Scripts
+
+| Command                          | Description                                                |
+| -------------------------------- | ---------------------------------------------------------- |
+| `pnpm start:dev`                 | Start and restart on changes                               |
+| `pnpm build`                     | Compile to `dist`                                          |
+| `pnpm start:prod`                | Run the compiled app                                       |
+| `pnpm lint`                      | Check the code with oxlint                                 |
+| `pnpm format`                    | Format the code with Prettier                              |
+| `pnpm test`                      | Run the tests                                              |
+| `pnpm exec drizzle-kit generate` | Create a migration after changing `src/database/schema.ts` |
+| `pnpm exec drizzle-kit migrate`  | Apply new migrations                                       |
+
+## Project structure
+
+```
+drizzle/            SQL migrations
+src/
+  auth/             login
+  bookings/         bookings, and the job that expires them
+  common/           shared pipes, interceptors and pagination
+  config/           environment variable checks
+  database/         schema, connection and error helpers
+  decorators/       @Public() and @UserId()
+  directors/  halls/  movies/  reviews/  showtimes/  users/
+  guards/           login and admin checks
+  storage/          local or S3 image storage
+```
