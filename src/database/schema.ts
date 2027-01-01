@@ -263,7 +263,8 @@ export const reviews = pgTable(
       .defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .notNull()
-      .defaultNow(),
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (t) => [
     uniqueIndex('reviews_user_id_movie_id_idx').on(t.userId, t.movieId),

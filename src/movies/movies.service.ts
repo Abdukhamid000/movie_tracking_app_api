@@ -6,14 +6,14 @@ import {
 } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { InjectDisk, StorageDisk } from '@nestjs/storage';
-import { eq, ilike } from 'drizzle-orm';
+import { desc, eq, ilike } from 'drizzle-orm';
 import { type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import {
   isForeignKeyViolation,
   isRestrictViolation,
   isUniqueViolation,
 } from '../database/errors.js';
-import { movies } from '../database/schema.js';
+import { movies, reviews, users } from '../database/schema.js';
 import type { CreateMovieDto } from './dto/create-movie.dto.js';
 import type { UpdateMovieDto } from './dto/update-movie.dto.js';
 
@@ -56,12 +56,31 @@ export class MoviesService {
     return rows.map((movie) => this.withImageUrl(movie));
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} movie`;
+  async findOne(id: number) {
+    const [movie] = await this.db
+      .select()
+      .from(movies)
+      .where(eq(movies.id, id));
+    if (!movie) throw new NotFoundException('Movie not found');
+    return this.withImageUrl(movie);
   }
 
   update(id: number, updateMovieDto: UpdateMovieDto) {
     return `This action updates a #${id} movie`;
+  }
+
+  async findMovieReviews(id: number) {
+    await this.findOne(id);
+
+    return await this.db
+      .select({
+        review: reviews,
+        user: { id: users.id, name: users.name },
+      })
+      .from(reviews)
+      .where(eq(reviews.movieId, id))
+      .leftJoin(users, eq(reviews.userId, users.id))
+      .orderBy(desc(reviews.createdAt), desc(reviews.id));
   }
 
   async remove(id: number) {

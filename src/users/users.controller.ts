@@ -8,6 +8,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { Public } from '../decorators/public.decorator.js';
 import { AdminGuard } from '../guards/admin.guard.js';
 import { createUserSchema, type CreateUserDto } from './dto/create-user.dto.js';
@@ -18,6 +19,7 @@ import { UsersService } from './users.service.js';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @Public()
   @Post()
   create(@Body({ schema: createUserSchema }) createUserDto: CreateUserDto) {

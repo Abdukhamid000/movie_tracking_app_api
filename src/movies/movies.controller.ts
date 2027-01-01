@@ -68,14 +68,23 @@ export class MoviesController {
 
   @Public()
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.moviesService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.moviesService.findOne(id);
+  }
+
+  @Public()
+  @Get(':id/reviews')
+  findMovieReviews(@Param('id', ParseIntPipe) id: number) {
+    return this.moviesService.findMovieReviews(id);
   }
 
   @UseGuards(AdminGuard)
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateMovieDto: UpdateMovieDto) {
-    return this.moviesService.update(+id, updateMovieDto);
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateMovieDto: UpdateMovieDto,
+  ) {
+    return this.moviesService.update(id, updateMovieDto);
   }
 
   @UseGuards(AdminGuard)

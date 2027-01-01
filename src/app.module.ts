@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
 import { StorageModule } from '@nestjs/storage';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module.js';
 import { BookingsModule } from './bookings/bookings.module.js';
 import { envSchema } from './config/env.schema.js';
@@ -26,6 +27,8 @@ import { UsersModule } from './users/users.module.js';
       inject: [ConfigService],
       useFactory: createStorageOptions,
     }),
+    // At most 100 requests a minute to each route, per IP address.
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     ScheduleModule.forRoot(),
     DatabaseModule,
     AuthModule,
@@ -37,6 +40,10 @@ import { UsersModule } from './users/users.module.js';
     ShowtimesModule,
     BookingsModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
+  // Guards run in this order, so requests with a bad token are counted too.
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: AuthGuard },
+  ],
 })
 export class AppModule {}
